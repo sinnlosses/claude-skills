@@ -43,7 +43,7 @@ Claude Code のスキルのソース。各スキルは `skills/<name>/` に置�
 
 ## 由来
 
-全16スキル。`skills/` にあるものが全てで、この一覧がその索引。
+全20スキル。`skills/` にあるものが全てで、この一覧がその索引。
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) を日本語化したもの（10件）:
   `code-review` `codebase-design` `diagnosing-bugs` `domain-modeling` `grilling`
@@ -54,12 +54,20 @@ Claude Code のスキルのソース。各スキルは `skills/<name>/` に置�
 - [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) の pstack
   から考え方を借りて日本語で書き直したもの（1件。MIT）: `benchmark-checklist`（測った数を報告する前の7問と、
   交互に5回以上・中央値と範囲で言う作法）
+- 同じ pstack を**原文（英語）のまま**取り込んだもの（4件。MIT。各スキルの `LICENSE.txt` を同梱）:
+  `correct`（繰り返される誤りを類型にし、構造→型→lint→テスト→文書の順で起こり得なくする）、
+  `create-verification-skill`（アプリを利用者の手順で動かす `verify-<app>` スキルを生成する）、
+  `maintain-verification-skill`（その機能マップを定期的に点検する）、
+  `typescript-best-practices`（TypeScript の規則表）。手を入れたのは、置き場を `.cursor/skills/` から
+  `.claude/skills/` に直したことと、`typescript-best-practices` が参照する principle スキル2件
+  （type-system-discipline・boundary-discipline）の本文を埋め込み、モデルから呼べなくする印を外して
+  TypeScript のファイルを触るときに読まれるようにしたことだけ
 - 自作（4件）: `architecture-proposal`（様式とディレクトリ構造の提案書を書く）、
   `verifying-before-completion`（完了と言う前に、主張ごとの証拠のコマンドを打って出力を読む関門）、
   `maintenance-docs`（`docs/` と CLAUDE.md がスキルの記載とズレていないか点検して直す）、
   `docs-scaffold`（`docs/` の requirements・coding-standards の雛形を、型どおりに作る）
 
-翻訳の方針:
+翻訳の方針（原文のまま取り込んだと書いたものは除く）:
 1. **散文とコメントは日本語にし、コード例・スキーマ・識別子・URL・引用文献は原文のまま**残す
 2. スキル同士の相互参照は**スキル名で書く**（`~/.claude/skills/...` の絶対パスを埋めない。
    リポジトリを別の場所に置くと壊れるため）
@@ -87,7 +95,7 @@ tsukumo-plugins の `skills/task-workflow/WORKFLOW.md` を見る。
 **最初は0件**（遅延作成）。書くべき内容ができた順に、次の梯子で呼ぶ。
 
 1. **構造で迷ったら** → `architecture-proposal`
-2. **用語がブレ始めたら** → `domain-modeling`（`CONTEXT.md`）
+2. **用語がブレ始めたら** → `domain-modeling`（`GLOSSARY.md`）
 3. **覆すのが高くつく決定をしたら** → `domain-modeling`（ADR）
 4. **調べ物をしたら** → `research`
 5. **置き場や索引がズレてきたら** → `maintenance-docs`（書き足さず、位置と索引と CLAUDE.md の
@@ -99,7 +107,7 @@ tsukumo-plugins の `skills/task-workflow/WORKFLOW.md` を見る。
 | --- | --- | --- |
 | 様式とディレクトリ構造の提案書 | `docs/architecture-proposal.md` | `architecture-proposal` |
 | 採用後の正典 | `docs/architecture.md`（提案書とは別ファイル。反映は人の作業で、このリポジトリのスキルは書かない） | — |
-| 用語集 | `CONTEXT.md`（複数コンテキストなら `CONTEXT-MAP.md` と各所の `CONTEXT.md`） | `domain-modeling` |
+| 用語集 | `GLOSSARY.md`（複数コンテキストなら `GLOSSARY-MAP.md` と各所の `GLOSSARY.md`） | `domain-modeling` |
 | 決定事項（ADR） | `docs/adr/000N-*.md` | `domain-modeling` |
 | 調査メモ | `docs/research/<topic>.md` | `research` |
 

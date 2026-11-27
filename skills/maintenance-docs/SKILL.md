@@ -53,7 +53,7 @@ description: "docs/（history/ 以外）・README.md・CLAUDE.md を11個の検�
 | --- | --- |
 | タスク設定の根と `docs/history/` の置き場、`.tw/config.toml` | tsukumo-plugins の `task-workflow` スキルの `WORKFLOW.md`「ファイル配置と設定ファイル」 |
 | 提案書と採用後の正典の別、索引に1行足す指示 | `architecture-proposal` スキル |
-| `CONTEXT.md` と `docs/adr/` の置き場、遅延作成 | `domain-modeling` スキル |
+| `GLOSSARY.md` と `docs/adr/` の置き場、遅延作成 | `domain-modeling` スキル |
 | `docs/research/<topic>.md` の置き場 | `research` スキル |
 
 判定がスキルの文面の細部にかかるときは、**表を信じずその節を読む。**
@@ -68,7 +68,7 @@ description: "docs/（history/ 以外）・README.md・CLAUDE.md を11個の検�
 | 4 | 相対リンク切れ | `](path)` の指す先が実在しない | 確定 |
 | 5 | タスク設定の読みと根の揃い | `tw config` が設定を返さない（読めない・`tw` が無い）／旧い配置のまま（`tw config` が `MISSING` で `develop/` か「## タスク運用」節がある。`/setup-tasks` で `.tw/config.toml` を用意する）／旧形式の残り | 確定 |
 | 6 | 実在しないパスの言及 | `` `docs/x.md` `` のようなルートからのパスが実在しない | 候補 |
-| 7 | 置き場の逸脱 | 決定記録・調査メモ・提案書・履歴・`CONTEXT.md` が正典の場所にない | 候補 |
+| 7 | 置き場の逸脱 | 決定記録・調査メモ・提案書・履歴・`GLOSSARY.md` が正典の場所にない | 候補 |
 | 8 | 正典の二重化 | 同じ見出しが別の場所の2ファイルにある／検証コマンドの値が AGENTS.md・CLAUDE.md の文章にもある | 候補 |
 | 9 | 索引の無い／太りすぎた大きなドキュメント | 20KB以上・見出し8個以上なのに目次が無い／目次があっても100KB以上・見出し8個以上 | 候補 |
 | 10 | スキル参照の不一致 | `CLAUDE.md` が名指ししたスキルが無い／同名で衝突している | 候補 |

@@ -249,7 +249,7 @@ BUILTIN_COMMANDS = {
 }
 
 SKILL_REF = re.compile(r"(?:^|[\s`（(、。])/([a-z][a-z0-9-]{2,})\b|`([a-z][a-z0-9-]{2,})`\s*スキル")
-DOCS_PATH = re.compile(r"`?(docs/[\w./*<>-]*|CONTEXT(?:-MAP)?\.md)`?")
+DOCS_PATH = re.compile(r"`?(docs/[\w./*<>-]*|GLOSSARY(?:-MAP)?\.md)`?")
 
 # 検査7（置き場の逸脱）で「中身が何か」を疑う手がかり。判定そのものは人が行う。
 ADR_HINT = re.compile(r"(^|[^\w])(adr|decision|決定記録)|^\d{1,4}-", re.I)
@@ -461,8 +461,8 @@ def main() -> int:
         if len(under) > 2 and under[1] in ("archive", "old", "past", "backup"):
             note(7, f"{rel}: 履歴の置き場は {docs_dir}/{HISTORY_DIR}/")
     for rel in docs:
-        if os.path.basename(rel) in ("CONTEXT.md", "CONTEXT-MAP.md"):
-            note(7, f"{rel}: CONTEXT.md はリポジトリのルート（または各コンテキストのルート）に置く")
+        if os.path.basename(rel) in ("GLOSSARY.md", "GLOSSARY-MAP.md"):
+            note(7, f"{rel}: GLOSSARY.md はリポジトリのルート（または各コンテキストのルート）に置く")
 
     # 検査8: 同じ見出しが2ファイル以上にある＝正典が二重化している疑い。
     seen_head: dict[str, list[str]] = {}
