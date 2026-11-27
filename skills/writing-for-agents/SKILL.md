@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: エージェントが読む文書を書く。スキルを作る・直すとき、AGENTS.md・CLAUDE.md を変えるときに使う。
+description: エージェントが読む文書を書く。スキル・AGENTS.md・CLAUDE.md・.claude/rules・サブエージェントの定義・ワークフローのプロンプトを作る・直すときは、「書き方」という言葉が無くても使う。スキルの description のような常に読み込まれる1行を足す・削るときも使う。
 ---
 
 エージェントが読むあらゆる文書を書くための参照: スキル、`AGENTS.md` / `CLAUDE.md`、ポインタから辿られる
