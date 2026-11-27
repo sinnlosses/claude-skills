@@ -43,23 +43,18 @@ Claude Code のスキルのソース。各スキルは `skills/<name>/` に置�
 
 ## 由来
 
-全25スキル。`skills/` にあるものが全てで、この一覧がその索引。
+全16スキル。`skills/` にあるものが全てで、この一覧がその索引。
 
-- [mattpocock/skills](https://github.com/mattpocock/skills) を日本語化したもの（14件）:
+- [mattpocock/skills](https://github.com/mattpocock/skills) を日本語化したもの（10件）:
   `code-review` `codebase-design` `diagnosing-bugs` `domain-modeling` `grilling`
-  `grill-with-docs` `implement` `improve-codebase-architecture` `prototype` `research`
-  `resolving-merge-conflicts` `tdd` `wizard` `writing-for-agents`
-- [anthropics/skills](https://github.com/anthropics/skills) を日本語化したもの（3件。Apache-2.0。
-  各スキルの `LICENSE.txt` を同梱）: `frontend-design` `webapp-testing` `skill-creator`
+  `prototype` `research` `resolving-merge-conflicts` `tdd` `writing-for-agents`
 - [openclaw/openclaw](https://github.com/openclaw/openclaw/tree/main/.agents/skills/test-audit) を
   日本語化したもの（1件。MIT。`LICENSE.txt` を同梱。openclaw 固有のコマンドとスキル参照は
   プロジェクトの `CLAUDE.md` と `code-review` への参照に置き換えた）: `test-audit`
 - [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) の pstack
-  から考え方を借りて日本語で書き直したもの（2件。MIT）: `benchmark-checklist`（測った数を報告する前の7問と、
-  交互に5回以上・中央値と範囲で言う作法）、`blast-radius`（変更が差分の外で壊すものを探し、
-  安全な理由の1つの事実をどの段まで確かめたかを言う）
-- 自作（5件）: `architecture-proposal`（様式とディレクトリ構造の提案書を書く）、
-  `dispatching-parallel-agents`（独立した問題を、問題ごとに1体のサブエージェントへ並べて起こす手順）、
+  から考え方を借りて日本語で書き直したもの（1件。MIT）: `benchmark-checklist`（測った数を報告する前の7問と、
+  交互に5回以上・中央値と範囲で言う作法）
+- 自作（4件）: `architecture-proposal`（様式とディレクトリ構造の提案書を書く）、
   `verifying-before-completion`（完了と言う前に、主張ごとの証拠のコマンドを打って出力を読む関門）、
   `maintenance-docs`（`docs/` と CLAUDE.md がスキルの記載とズレていないか点検して直す）、
   `docs-scaffold`（`docs/` の requirements・coding-standards の雛形を、型どおりに作る）
@@ -74,10 +69,8 @@ Claude Code のスキルのソース。各スキルは `skills/<name>/` に置�
 
 ## 外部依存
 
-- `webapp-testing` は **Python + Playwright** を要求する（`scripts/` と `examples/` が
-  Python スクリプト）。使う前に `pip install playwright && playwright install chromium`
-- `skill-creator` の `scripts/` `eval-viewer/`、`architecture-proposal` の
-  `scripts/import_edges.py`、`maintenance-docs` の `scripts/check_docs.py` も Python
+- `architecture-proposal` の `scripts/import_edges.py`、`maintenance-docs` の
+  `scripts/check_docs.py` は Python
   （標準ライブラリのみ）。SKILL.md を読むだけなら不要で、実際にスクリプトを走らせるときにだけ要る
 - `maintenance-docs` はタスク設定を `tw config` で読む（`tw` は tsukumo-plugins から入れる）
 

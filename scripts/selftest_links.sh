@@ -56,20 +56,33 @@ rm -rf "$dest"
 mkdir "$dest"
 inst >/dev/null 2>&1
 uninst tdd >"$tmp/out" 2>"$tmp/err"
-[ ! -e "$dest/tdd" ] && [ -L "$dest/code-review" ] && [ -L "$dest/dispatching-parallel-agents" ]
+[ ! -e "$dest/tdd" ] && [ -L "$dest/code-review" ] && [ -L "$dest/grilling" ]
 check "名前を渡すとそのスキルだけ消える" $?
 
-uninst dispatching-parallel-agents >"$tmp/out" 2>"$tmp/err"
-[ ! -e "$dest/dispatching-parallel-agents" ]
+# 依存（REQUIRES）の検査は、依存元と依存先だけを置いた写しのリポジトリで確かめる
+# （本物の skills/ に依存の組があるかどうかに左右されないため）
+mini="$tmp/mini"
+mkdir -p "$mini/scripts" "$mini/skills/needs-dep" "$mini/skills/dep"
+cp "$here/install.sh" "$here/uninstall.sh" "$mini/"
+cp "$here/scripts/links.sh" "$mini/scripts/"
+printf '%s\n' dep >"$mini/skills/needs-dep/REQUIRES"
+minst() { "$mini/install.sh" --dest "$dest" "$@"; }
+muninst() { "$mini/uninstall.sh" --dest "$dest" "$@"; }
+
+rm -rf "$dest"
+mkdir "$dest"
+minst >/dev/null 2>&1
+muninst dep >"$tmp/out" 2>"$tmp/err"
+[ ! -e "$dest/dep" ] && [ -L "$dest/needs-dep" ]
 check "依存先を名前で外せる" $?
-grep -q "warning: code-review は dispatching-parallel-agents に依存" "$tmp/err"
+grep -q "warning: needs-dep は dep に依存" "$tmp/err"
 check "依存元が残るときに警告が出る" $?
 
 rm -rf "$dest"
 mkdir "$dest"
-inst >/dev/null 2>&1
-uninst code-review dispatching-parallel-agents >"$tmp/out" 2>"$tmp/err"
-! grep -q "warning: code-review" "$tmp/err"
+minst >/dev/null 2>&1
+muninst needs-dep dep >"$tmp/out" 2>"$tmp/err"
+! grep -q "warning: needs-dep" "$tmp/err"
 check "依存元も一緒に外せば、その依存元の警告は出ない" $?
 
 [ "$fails" -eq 0 ] || { echo "$fails 件落ちた"; exit 1; }
