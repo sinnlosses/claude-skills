@@ -107,8 +107,8 @@ tsukumo-plugins の `skills/task-workflow/WORKFLOW.md` を見る。
 | --- | --- | --- |
 | 様式とディレクトリ構造の提案書 | `docs/architecture-proposal.md` | `architecture-proposal` |
 | 採用後の正典 | `docs/architecture.md`（提案書とは別ファイル。反映は人の作業で、このリポジトリのスキルは書かない） | — |
-| 用語集 | `GLOSSARY.md`（複数コンテキストなら `GLOSSARY-MAP.md` と各所の `GLOSSARY.md`） | `domain-modeling` |
-| 決定事項（ADR） | `docs/adr/000N-*.md` | `domain-modeling` |
+| 用語集 | `GLOSSARY.md`（複数コンテキストなら `GLOSSARY-MAP.md` と各所の `GLOSSARY.md`）。プロジェクトの索引が別の置き場を決めていればそこ | `domain-modeling` |
+| 決定事項（ADR） | `docs/adr/000N-*.md`。プロジェクトの索引が別の置き場を決めていればそこ | `domain-modeling` |
 | 調査メモ | `docs/research/<topic>.md` | `research` |
 
 `docs/` にファイルを足したスキル（`architecture-proposal` `domain-modeling` `research`）は、

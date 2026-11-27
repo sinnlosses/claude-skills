@@ -150,6 +150,15 @@ def main() -> int:
         got = ng_lines(root, 9)
         expect("git の外でも目次あり・太い文書は検査9が出す", any("docs/huge-indexed.md" in l for l in got), str(got))
 
+        root = os.path.join(tmp, "adr-elsewhere")
+        os.makedirs(root)
+        write(root, "docs/README.md", "# 索引\n\n- `docs/architecture/adr/0001-pick-sdk.md`\n")
+        write(root, "docs/architecture/adr/0001-pick-sdk.md", "# 決定\n\n## 決定\n\nSDK を使う。\n")
+        write(root, "docs/notes.md", "# メモ\n\n## 決定\n\n迷子の決定。\n")
+        got = ng_lines(root, 7)
+        expect("別の adr/ を使うプロジェクト: その中の ADR は検査7に出ない", not any("0001-pick-sdk" in l for l in got), str(got))
+        expect("別の adr/ を使うプロジェクト: 外の決定記録はその adr/ を正典として示す", any("docs/notes.md" in l and "docs/architecture/adr/" in l for l in got), str(got))
+
     if failures:
         print("\n失敗:")
         for f in failures:

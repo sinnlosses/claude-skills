@@ -440,6 +440,12 @@ def main() -> int:
                 continue
             note(6, f"{rel}: `{p}` が実在しない")
 
+    # 決定記録の置き場。既定は docs/adr/ だが、プロジェクトが別の adr/ を使っている
+    # （docs/architecture/adr/ など、docs の下に adr という名のディレクトリが1つだけある）なら、そこに従う。
+    default_adr_dir = f"{docs_dir}/adr/"
+    found_adr_dirs = sorted({rel.rsplit("/", 1)[0] + "/" for rel in docs if rel.rsplit("/", 1)[0].endswith("/adr")})
+    adr_dir = found_adr_dirs[0] if len(found_adr_dirs) == 1 else default_adr_dir
+
     # 検査7: 置き場の逸脱の疑い（種類は中身で決まるので、手がかりを出すだけ）。
     for rel in docs:
         name = os.path.basename(rel)
@@ -448,7 +454,6 @@ def main() -> int:
         if name in index_exempt:
             continue
         under = rel.split("/")
-        adr_dir = f"{docs_dir}/adr/"
         research_dir = f"{docs_dir}/research/"
         if not rel.startswith(adr_dir) and (ADR_BODY.search(body) or ADR_HINT.search(name)):
             note(7, f"{rel}: 中身が決定記録に見える（正典は {adr_dir}000N-*.md）")
@@ -538,7 +543,7 @@ def main() -> int:
     # 検査11: 他の対象のどこからも名指しされず、更新も止まっている文書（削除か history 行きの候補）。
     # 決定記録・調査メモの置き場（正典の地図の docs 側ディレクトリ）と入口のファイルは対象外。
     exempt_dirs = {p for p in prescribed if p.startswith(f"{docs_dir}/") and "." not in os.path.basename(p)}
-    exempt_dirs |= {f"{docs_dir}/adr", f"{docs_dir}/research"}
+    exempt_dirs |= {adr_dir.rstrip("/"), f"{docs_dir}/research"}
     refs = reference_counts(root, tgts)
     for rel in docs:
         if os.path.basename(rel) in index_exempt or refs.get(rel, 0) > 0:
