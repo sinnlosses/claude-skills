@@ -43,11 +43,11 @@ Claude Code のスキルのソース。各スキルは `skills/<name>/` に置�
 
 ## 由来
 
-全20スキル。`skills/` にあるものが全てで、この一覧がその索引。
+全19スキル。`skills/` にあるものが全てで、この一覧がその索引。
 
-- [mattpocock/skills](https://github.com/mattpocock/skills) を日本語化したもの（10件）:
+- [mattpocock/skills](https://github.com/mattpocock/skills) を日本語化したもの（9件。`tdd` は `test-audit` にまとめた）:
   `code-review` `codebase-design` `diagnosing-bugs` `domain-modeling` `grilling`
-  `prototype` `research` `resolving-merge-conflicts` `tdd` `writing-for-agents`
+  `prototype` `research` `resolving-merge-conflicts` `writing-for-agents`
 - [openclaw/openclaw](https://github.com/openclaw/openclaw/tree/main/.agents/skills/test-audit) を
   日本語化したもの（1件。MIT。`LICENSE.txt` を同梱。openclaw 固有のコマンドとスキル参照は
   プロジェクトの `CLAUDE.md` と `code-review` への参照に置き換えた）: `test-audit`

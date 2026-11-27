@@ -25,7 +25,7 @@ uninst() { "$here/uninstall.sh" --dest "$dest" "$@"; }
 # 張る先にあらかじめ置く実ディレクトリ、他所を指すリンク、このリポジトリに無いスキルのリンク、
 # このリポジトリの消えたスキルを指す切れたリンク
 mkdir "$dest/grilling"
-ln -s "$tmp" "$dest/tdd"
+ln -s "$tmp" "$dest/prototype"
 mkdir -p "$tmp/elsewhere/skills/task-workflow"
 ln -s "$tmp/elsewhere" "$dest/wizard"
 ln -s "$tmp/elsewhere/skills/task-workflow" "$dest/task-workflow"
@@ -46,17 +46,17 @@ left=$(find "$dest" -type l -exec readlink {} \; | grep -c "^$here/" || true)
 check "全件で外す: このリポジトリを指すリンクが残らない" "$left"
 [ -d "$dest/grilling" ] && [ ! -L "$dest/grilling" ]
 check "実ディレクトリが残る" $?
-[ "$(readlink "$dest/tdd")" = "$tmp" ] && [ "$(readlink "$dest/wizard")" = "$tmp/elsewhere" ] \
+[ "$(readlink "$dest/prototype")" = "$tmp" ] && [ "$(readlink "$dest/wizard")" = "$tmp/elsewhere" ] \
   && [ "$(readlink "$dest/task-workflow")" = "$tmp/elsewhere/skills/task-workflow" ]
 check "他所を指すリンクが残る" $?
-grep -q "skipped grilling" "$tmp/err" && grep -q "skipped tdd" "$tmp/err"
+grep -q "skipped grilling" "$tmp/err" && grep -q "skipped prototype" "$tmp/err"
 check "残したものは警告される" $?
 
 rm -rf "$dest"
 mkdir "$dest"
 inst >/dev/null 2>&1
-uninst tdd >"$tmp/out" 2>"$tmp/err"
-[ ! -e "$dest/tdd" ] && [ -L "$dest/code-review" ] && [ -L "$dest/grilling" ]
+uninst prototype >"$tmp/out" 2>"$tmp/err"
+[ ! -e "$dest/prototype" ] && [ -L "$dest/code-review" ] && [ -L "$dest/grilling" ]
 check "名前を渡すとそのスキルだけ消える" $?
 
 # 依存（REQUIRES）の検査は、依存元と依存先だけを置いた写しのリポジトリで確かめる
